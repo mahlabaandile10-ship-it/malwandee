@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>For You 💗 | Malwande</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    background: #fef7fb;
+    text-align: center;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+/* BACKGROUND FLOATING ELEMENTS */
+.bg-heart {
+    position: fixed;
+    font-size: 22px;
+    animation: floatUp 6s linear infinite;
+    opacity: 0.5;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.bg-circle {
+    position: fixed;
+    width: 140px;
+    height: 140px;
+    background: rgba(255, 192, 203, 0.25);
+    border-radius: 50%;
+    filter: blur(60px);
+    animation: drift 14s infinite alternate;
+    pointer-events: none;
+    z-index: 0;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(100vh) rotate(0deg); opacity: 0.6; }
+    100% { transform: translateY(-20vh) rotate(15deg); opacity: 0; }
+}
+
+@keyframes drift {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(80px, -100px) scale(1.2); }
+}
+
+.header-img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    object-position: center 30%;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    border-bottom-left-radius: 30px;
+    border-bottom-right-radius: 30px;
+}
+
+h1 {
+    color: #b45f8b;
+    font-size: 2.2rem;
+    margin: 20px 0 10px;
+    text-shadow: 2px 2px 8px rgba(255,215,235,0.7);
+}
+
+.intro-text {
+    font-size: 1.2rem;
+    color: #ac7088;
+    margin-bottom: 25px;
+}
+
+button {
+    padding: 12px 28px;
+    margin: 12px 10px;
+    border-radius: 40px;
+    border: none;
+    font-weight: bold;
+    font-family: 'Segoe UI', 'Georgia', sans-serif;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+}
+
+.yes-btn {
+    background: #d48cb0;
+    color: white;
+    border: 1px solid #f3cddf;
+}
+
+.no-btn {
+    background: #f0e2e9;
+    color: #8a5a72;
+    border: 1px solid #e2c7d4;
+}
+
+button:hover {
+    transform: scale(1.05);
+    filter: brightness(0.96);
+}
+
+.error-message {
+    color: #e05a7a;
+    font-size: 0.9rem;
+    margin-top: 12px;
+    min-height: 38px;
+    font-weight: 500;
+}
+
+.popup-card {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    background: #fffafd;
+    padding: 28px 32px;
+    border-radius: 48px;
+    box-shadow: 0 30px 40px rgba(158, 82, 118, 0.3);
+    text-align: center;
+    transition: 0.25s ease-in-out;
+    z-index: 200;
+    border: 2px solid #ffc0e0;
+    width: 280px;
+    font-weight: bold;
+    color: #b13e6b;
+}
+
+.popup-card.show {
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.card-wrapper {
+    perspective: 1200px;
+    margin: 30px auto 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.flip-card {
+    width: 320px;
+    height: 440px;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.9s cubic-bezier(0.23, 1, 0.32, 1);
+    cursor: pointer;
+    border-radius: 24px;
+}
+
+.flip-card.flipped {
+    transform: rotateY(180deg);
+}
+
+.card-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 24px;
+    background: #fff9fc;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+    border: 1px solid #f7c2dd;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    background-image: radial-gradient(circle at 10% 30%, rgba(255,215,235,0.3) 2%, transparent 2.5%);
+    background-size: 20px 20px;
+}
+
+.front {
+    background: #ffeef4;
+}
+
+.front p {
+    font-size: 1.6rem;
+    color: #b65884;
+    font-weight: 500;
+    background: rgba(255,240,245,0.8);
+    padding: 12px 18px;
+    border-radius: 60px;
+}
+
+.back {
+    transform: rotateY(180deg);
+    overflow-y: auto;
+    text-align: left;
+    font-size: 0.9rem;
+    line-height: 1.45;
+    color: #4c2c3a;
+}
+
+.back img {
+    width: 100%;
+    border-radius: 18px;
+    margin-bottom: 12px;
+    border: 2px solid #f6bfda;
+}
+
+.back p {
+    font-style: italic;
+    font-weight: 500;
+}
+
+.next-continue {
+    background: #cc8eae;
+    margin: 15px auto 20px;
+    display: inline-block;
+    padding: 10px 32px;
+    font-size: 1rem;
+}
+
+#page2 {
+    max-width: 700px;
+    margin: 20px auto;
+    padding: 20px 20px 50px;
+    background: rgba(255, 250, 252, 0.8);
+    border-radius: 55px;
+}
+
+.question-block {
+    background: white;
+    margin: 28px 18px;
+    padding: 16px 12px;
+    border-radius: 60px;
+    box-shadow: 0 6px 12px rgba(170, 100, 120, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    border: 1px solid #fad5e8;
+}
+
+.question-text {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #9e5f7c;
+    flex: 2;
+    text-align: left;
+    padding-left: 18px;
+}
+
+.btn-group {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.checkmark {
+    font-size: 26px;
+    margin-left: 8px;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    display: inline-block;
+}
+
+.checkmark.show {
+    opacity: 1;
+}
+
+.big-yes {
+    background: #e17aa3;
+    padding: 14px 38px;
+    font-size: 1.3rem;
+    margin-top: 15px;
+}
+
+.runaway-no {
+    position: relative;
+}
+
+.confetti-piece {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    background: gold;
+    top: -10px;
+    animation: confettiFall 2.8s linear forwards;
+    pointer-events: none;
+    z-index: 999;
+}
+
+@keyframes confettiFall {
+    to { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+}
+
+.floating-heart {
+    position: fixed;
+    font-size: 28px;
+    animation: heartRise 3s ease-out forwards;
+    pointer-events: none;
+    z-index: 999;
+}
+
+@keyframes heartRise {
+    0% { transform: translateY(0) scale(0.6); opacity: 1; }
+    100% { transform: translateY(-150px) scale(1.3); opacity: 0; }
+}
+
+footer {
+    font-size: 12px;
+    color: #c38dab;
+    margin: 30px 0 20px;
+}
+</style>
+</head>
+<body>
+
+<script>
+    (function createBackground() {
+        for(let i=0; i<12; i++) {
+            let circle = document.createElement("div");
+            circle.className = "bg-circle";
+            circle.style.left = Math.random() * 100 + "vw";
+            circle.style.top = Math.random() * 100 + "vh";
+            circle.style.width = (80 + Math.random() * 100) + "px";
+            circle.style.height = circle.style.width;
+            document.body.appendChild(circle);
+        }
+        setInterval(() => {
+            let heart = document.createElement("div");
+            heart.className = "bg-heart";
+            heart.innerHTML = "💗";
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.fontSize = (18 + Math.random() * 18) + "px";
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 6000);
+        }, 700);
+    })();
+</script>
+
+<!-- HEADER BANNER IMAGE - YOUR GOOGLE DRIVE LINK -->
+<img class="header-img" src="https://i.imgur.com/D9yVp7O.jpeg"
+
+<h1>Happy Birthday Malwande 💗</h1>
+<p class="intro-text">A little something I made just for you 🎀</p>
+
+<div style="margin: 10px 0;">
+    <button class="yes-btn" id="startYesBtn">💖 Yes, open card</button>
+    <button class="no-btn" id="startNoBtn">🙈 No</button>
+</div>
+<div id="globalError" class="error-message"></div>
+
+<div id="welcomePopup" class="popup-card">
+    <h3>🎉 Yayy! 🎉</h3>
+    <p>You said Yes!</p>
+</div>
+
+<div id="finalPopupMessage" class="popup-card">
+    <h3>🤍 You said YES! 🤍</h3>
+    <p>You just made me the happiest Zulu person alive ✨</p>
+</div>
+
+<div id="cardSection" style="display: none;">
+    <div class="card-wrapper">
+        <div class="flip-card" id="flipCardEl">
+            <div class="card-face front">
+                <p>✨ Tap to open ✨<br>🎁 </div>
+            <div class="card-face back">
+                <!-- INSIDE FLIP CARD IMAGE - YOUR GOOGLE DRIVE LINK -->
+                <img src="https://i.imgur.com/OOH2Dd2.png"
+                <p style="margin-top: 8px;"> 💌<br><br>
+                Happy Birthday Malwande, as I always like to call you. I hope your day sparkles with joy, love and endless laughter.<br><br>
+                Ukhule uze ube "uGogo Owethu" 💫 A birthday right after Easter? Shuthi nawe wavuka no Jesu💀. May God grant you many more wonderful years, full of grace and happiness.<br><br>
+                </p>
+            </div>
+        </div>
+    </div>
+    <button id="continueBtn" style="display: none;" class="yes-btn next-continue">Continue ➡️</button>
+</div>
+
+<div id="page2" style="display: none;">
+    <h2 style="color:#be7c9b;">🌸 Owethu Malwande 🌸</h2>
+    <p style="font-size: 1.5rem; margin: 10px 0;">Will You Be My Girlfriend? 🤍</p>
+    
+
+    <div class="question-block">
+        <span class="question-text">😊 Be honest... you smile when you see my name, right?</span>
+        <div class="btn-group">
+            <button class="yes-btn question-yes">Yes</button>
+            <span class="checkmark">✅</span>
+            <button class="no-btn question-no">No</button>
+        </div>
+    </div>
+    <div class="question-block">
+        <span class="question-text">👀 You'd lowkey miss me if I disappeared?</span>
+        <div class="btn-group">
+            <button class="yes-btn question-yes">Yes</button>
+            <span class="checkmark">✅</span>
+            <button class="no-btn question-no">No</button>
+        </div>
+    </div>
+    <div class="question-block">
+        <span class="question-text">💖 I already feel like your favourite person?</span>
+        <div class="btn-group">
+            <button class="yes-btn question-yes">Yes</button>
+            <span class="checkmark">✅</span>
+            <button class="no-btn question-no">No</button>
+        </div>
+    </div>
+    <div class="question-block">
+        <span class="question-text">😌 This just feels right, doesn't it?</span>
+        <div class="btn-group">
+            <button class="yes-btn question-yes">Yes</button>
+            <span class="checkmark">✅</span>
+            <button class="no-btn question-no">No</button>
+        </div>
+    </div>
+
+    <div style="margin: 35px 0 20px;">
+        <button id="finalBigYes" class="yes-btn big-yes">💍 YES, I'M YOURS 🤍</button>
+        <button id="runawayNoBtn" class="no-btn big-yes" style="background:#e7cedb; color:#9c5979;">🚫 NO</button>
+    </div>
+    <footer>made with all my heart 💗</footer>
+</div>
+
+<!-- BACKGROUND MUSIC - YOUR GOOGLE DRIVE AUDIO LINK -->
+<audio id="bgMusic" loop>
+    <source src="https://drive.google.com/uc?export=download&id=1e3FxhK-NraQlNPBDXZMabj53MFoKBKnw" type="audio/mpeg">
+    Your browser does not support the audio element.
+</audio>
+
+<script>
+    const startYes = document.getElementById('startYesBtn');
+    const startNo = document.getElementById('startNoBtn');
+    const errorDiv = document.getElementById('globalError');
+    const welcomePopup = document.getElementById('welcomePopup');
+    const finalPopup = document.getElementById('finalPopupMessage');
+    const cardSection = document.getElementById('cardSection');
+    const flipCardDiv = document.getElementById('flipCardEl');
+    const continueBtn = document.getElementById('continueBtn');
+    const page2Div = document.getElementById('page2');
+    const bgAudio = document.getElementById('bgMusic');
+    
+    function showError(msg) {
+        errorDiv.innerText = msg;
+        setTimeout(() => { if(errorDiv.innerText === msg) errorDiv.innerText = ''; }, 2000);
+    }
+    
+    function createHearts(count = 6) {
+        for(let i=0;i<count;i++){
+            let heartSpan = document.createElement('div');
+            heartSpan.className = 'floating-heart';
+            heartSpan.innerHTML = ['💗','🤍','💖','🌸','✨','💓'][Math.floor(Math.random()*6)];
+            heartSpan.style.left = Math.random() * 90 + 5 + "vw";
+            heartSpan.style.bottom = "0px";
+            heartSpan.style.fontSize = (24 + Math.random() * 20) + "px";
+            document.body.appendChild(heartSpan);
+            setTimeout(() => heartSpan.remove(), 3000);
+        }
+    }
+    
+    function createConfettiExplosion() {
+        const colors = ['#ffb3ba', '#ffdfb3', '#baffc9', '#bae1ff', '#ffc8e6', '#e0bbff'];
+        for(let i=0;i<140;i++){
+            let conf = document.createElement('div');
+            conf.classList.add('confetti-piece');
+            conf.style.left = Math.random() * 100 + "vw";
+            conf.style.background = colors[Math.floor(Math.random() * colors.length)];
+            conf.style.width = (6 + Math.random() * 12) + "px";
+            conf.style.height = (6 + Math.random() * 12) + "px";
+            conf.style.borderRadius = Math.random() > 0.7 ? "50%" : "2px";
+            document.body.appendChild(conf);
+            setTimeout(() => conf.remove(), 2800);
+        }
+        createHearts(15);
+    }
+    
+    function showPopupAndHide(popupElement, duration = 1800) {
+        popupElement.classList.add('show');
+        setTimeout(() => {
+            popupElement.classList.remove('show');
+        }, duration);
+    }
+    
+    function playMusic() {
+        bgAudio.play().catch(e => console.log("Audio autoplay blocked - user interaction will start it"));
+    }
+    
+    function startExperience() {
+        playMusic();
+        showPopupAndHide(welcomePopup, 1600);
+        startYes.disabled = true;
+        startNo.disabled = true;
+        startYes.style.opacity = "0.6";
+        startNo.style.opacity = "0.6";
+        cardSection.style.display = "block";
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    
+    let cardFlipped = false;
+    function flipCardHandler() {
+        if(!cardFlipped) {
+            flipCardDiv.classList.add('flipped');
+            cardFlipped = true;
+            continueBtn.style.display = "inline-block";
+            createHearts(5);
+        }
+    }
+    if(flipCardDiv) flipCardDiv.addEventListener('click', flipCardHandler);
+    
+    function goToPage2() {
+        page2Div.style.display = "block";
+        cardSection.style.display = "none";
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        createHearts(3);
+    }
+    if(continueBtn) continueBtn.onclick = goToPage2;
+    
+    const allQuestionBlocks = document.querySelectorAll('.question-block');
+    allQuestionBlocks.forEach(block => {
+        const yesBtn = block.querySelector('.question-yes');
+        const noBtn = block.querySelector('.question-no');
+        const checkSpan = block.querySelector('.checkmark');
+        
+        if(yesBtn) {
+            yesBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                if(checkSpan) checkSpan.classList.add('show');
+                createHearts(2);
+                if(errorDiv.innerText.includes('try again')) errorDiv.innerText = '';
+            });
+        }
+        if(noBtn) {
+            noBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                showError("💕 I think you wanna try again? (click Yes instead 😊)");
+                noBtn.style.transform = 'scale(0.95)';
+                setTimeout(() => { if(noBtn) noBtn.style.transform = ''; }, 200);
+                createHearts(1);
+            });
+        }
+    });
+    
+    const finalBigYes = document.getElementById('finalBigYes');
+    if(finalBigYes) {
+        finalBigYes.addEventListener('click', () => {
+            createConfettiExplosion();
+            showPopupAndHide(finalPopup, 2800);
+            const allChecks = document.querySelectorAll('.checkmark');
+            allChecks.forEach(ch => ch.classList.add('show'));
+            let successMsg = document.createElement('div');
+            successMsg.innerText = "You just made me the happiest person alive 🤍";
+            successMsg.style.position = 'fixed';
+            successMsg.style.bottom = '20px';
+            successMsg.style.left = '50%';
+            successMsg.style.transform = 'translateX(-50%)';
+            successMsg.style.background = '#e29cbb';
+            successMsg.style.color = 'white';
+            successMsg.style.padding = '12px 24px';
+            successMsg.style.borderRadius = '60px';
+            successMsg.style.zIndex = '1000';
+            successMsg.style.fontWeight = 'bold';
+            successMsg.style.boxShadow = '0 4px 12px rgba(0,0,0,0.2)';
+            document.body.appendChild(successMsg);
+            setTimeout(() => successMsg.remove(), 3500);
+        });
+    }
+    
+    const runawayBtn = document.getElementById('runawayNoBtn');
+    if(runawayBtn) {
+        runawayBtn.addEventListener('mouseover', (e) => {
+            const winWidth = window.innerWidth - runawayBtn.offsetWidth - 20;
+            const winHeight = window.innerHeight - runawayBtn.offsetHeight - 60;
+            const newX = Math.max(10, Math.random() * winWidth);
+            const newY = Math.max(10, Math.random() * winHeight);
+            runawayBtn.style.position = 'fixed';
+            runawayBtn.style.left = newX + 'px';
+            runawayBtn.style.top = newY + 'px';
+            runawayBtn.style.transition = 'left 0.2s ease, top 0.2s ease';
+        });
+        runawayBtn.addEventListener('click', () => {
+            showError("Don't run away! The answer is YES 💗");
+            createHearts(6);
+            const winWidth = window.innerWidth - runawayBtn.offsetWidth;
+            const winHeight = window.innerHeight - runawayBtn.offsetHeight;
+            runawayBtn.style.left = Math.random() * winWidth + 'px';
+            runawayBtn.style.top = Math.random() * winHeight + 'px';
+        });
+    }
+    
+    startNo.addEventListener('click', () => {
+        showError("Incorrect option, try again 😇 (click Yes to open your card)");
+        createHearts(2);
+    });
+    startYes.addEventListener('click', startExperience);
+    
+    // Try to play music on any user interaction if it failed
+    document.body.addEventListener('click', function once() {
+        if(bgAudio.paused && startYes.disabled === true) {
+            bgAudio.play().catch(()=>{});
+        }
+    });
+</script>
+</body>
+</html>
